@@ -1,0 +1,72 @@
+/* Layout idea: one 880px reading column; diagrams and tiles as full-width bands. */
+:root{--bg:#f6f7f9;--panel:#ffffff;--fg:#16202b;--muted:#5b6876;--line:#dde2e8;--own:#1d5fa8;--own-bg:#e4eefa;
+--inh:#b25a00;--inh-bg:#fcefdc;--res:#eceff3;--gone:#8793a0;--drop:#c0392b;--new:#f0f2f5;--a:#1d5fa8;--d:#b25a00;
+--display:"Fraunces",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11171d;--panel:#19212a;--fg:#e8edf2;--muted:#9aa7b4;
+--line:#2b3641;--own:#6fb0f0;--own-bg:#1b2c3f;--inh:#f0a24a;--inh-bg:#33271a;--res:#202b36;--gone:#7f8c9a;--drop:#ef7b6e;--new:#1d2630;
+--a:#6fb0f0;--d:#f0a24a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11171d;--panel:#19212a;--fg:#e8edf2;--muted:#9aa7b4;--line:#2b3641;--own:#6fb0f0;--own-bg:#1b2c3f;
+--inh:#f0a24a;--inh-bg:#33271a;--res:#202b36;--gone:#7f8c9a;--drop:#ef7b6e;--new:#1d2630;--a:#6fb0f0;--d:#f0a24a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans)}
+main{max-width:880px;margin:0 auto;padding:28px 16px 64px}
+h1,h2{font-family:var(--display);font-weight:600}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;margin:48px 0 12px;padding-top:20px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:65ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.defs .panel{border-top:4px solid var(--line)}
+.defs .own{border-top-color:var(--own)}.defs .inh{border-top-color:var(--inh)}
+.defs b{display:block;margin-bottom:4px}
+.defs p{margin:0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--inh);color:var(--inh);vertical-align:middle;margin-left:6px}
+.scroll{overflow-x:auto}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;color:var(--fg)}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.res{margin:6px 0 0;font-size:14px;font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+td{font-family:var(--mono);font-size:12px}
+thead th{color:var(--muted);font-weight:600}
+.grid.edge{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile span{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+ul.plain{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+svg .t{fill:currentColor;font-family:var(--sans);font-size:12.5px}
+svg .t.b{font-weight:700;font-size:13px}
+svg .t.s{font-size:11.5px;fill:var(--muted)}
+svg .bx{stroke-width:1.6}
+svg .bx.own{fill:var(--own-bg);stroke:var(--own)}
+svg .bx.inh{fill:var(--inh-bg);stroke:var(--inh)}
+svg .bx.res{fill:var(--res);stroke:var(--muted)}
+svg .bx.new{fill:var(--new);stroke:var(--line)}
+svg .bx.gone{fill:var(--new);stroke:var(--gone);stroke-dasharray:5 4}
+svg .ar{stroke:currentColor;stroke-width:1.5}
+svg .ent{fill:var(--panel);stroke:currentColor;stroke-width:1.4}
+svg .nd.sk-own,svg .nd.own{fill:var(--own);stroke:none}svg .nd.sk-inh,svg .nd.inh{fill:var(--inh);stroke:none}svg .nd.sk-none{fill:var(--gone);stroke:none}svg .nd.sk-drop{fill:var(--drop);stroke:none}svg .nd.sk-res,svg .nd.res{fill:var(--muted);stroke:none}
+svg .lk{stroke:none;fill-opacity:.35}svg .lk.sk-own{fill:var(--own)}svg .lk.sk-inh{fill:var(--inh)}svg .lk.sk-none{fill:var(--gone)}svg .lk.sk-drop{fill:var(--drop)}svg .lk.sk-res{fill:var(--muted)}
+:focus-visible{outline:2px solid var(--own);outline-offset:2px}
+
+/* Progressive disclosure: native <details>, no JS. Use for depth the reader may skip. */
+details.more{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+details.more>summary{cursor:pointer;font-weight:600;font-size:14px}
+details.more[open]>summary{margin-bottom:8px}
+/* Tabs: radio inputs, no JS. Markup: <div class="tabs"><input type=radio name=t id=t1 checked><label for=t1>One</label>
+   <input type=radio name=t id=t2><label for=t2>Two</label><section>..one..</section><section>..two..</section></div> */
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs>input{position:absolute;opacity:0;pointer-events:none}
+.tabs>label{padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;cursor:pointer;background:var(--panel)}
+.tabs>input:checked+label{background:var(--own);color:var(--bg);border-color:var(--own)}
+.tabs>input:focus-visible+label{outline:2px solid var(--own);outline-offset:2px}
+.tabs>section{display:none;flex-basis:100%;order:9}
+.tabs>input:nth-of-type(1):checked~section:nth-of-type(1),.tabs>input:nth-of-type(2):checked~section:nth-of-type(2),
+.tabs>input:nth-of-type(3):checked~section:nth-of-type(3),.tabs>input:nth-of-type(4):checked~section:nth-of-type(4){display:block}
