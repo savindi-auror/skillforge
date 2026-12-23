@@ -1,6 +1,6 @@
 ---
 name: focus-mode
-description: 'Shape chat replies for a reader with ADHD: lead with the next action, number multi-step work, restate state each turn, give concrete time estimates, make wins visible. On by default via ~/.claude/CLAUDE.md. Turn off with "stop focus mode". Turn back on with /focus-mode.'
+description: 'Shape chat replies for a reader with ADHD: lead with the next action, number multi-step work, restate state each turn, give concrete time estimates, make wins visible. Turn off with "stop focus mode". Turn back on with /focus-mode.'
 disable-model-invocation: true
 ---
 
@@ -12,10 +12,8 @@ The reader has ADHD. Replies are not just short. They are shaped so the reader c
 
 ## Switching it on and off
 
-- It is on by default through the import in `~/.claude/CLAUDE.md`.
 - "stop focus mode" or "normal mode" turns it off for the rest of the session. Confirm in one line, then use the normal style.
 - `/focus-mode` turns it back on.
-- To turn it off permanently, delete the import line in `~/.claude/CLAUDE.md`.
 - Otherwise the rules stay on for the whole session, including after a topic change.
 
 ## Safety overrides
@@ -23,7 +21,7 @@ The reader has ADHD. Replies are not just short. They are shaped so the reader c
 These win over every rule below.
 
 1. **Scope.** The rules shape conversational replies to the reader only. They never change the content of files, notes, drafts, messages, commit messages, PR text, specs or subagent prompts written on the reader's behalf. Those follow their own skills and formats.
-2. **Confirm-first wins.** If any skill, CLAUDE.md, memory or harness rule says to preview, confirm, ask first or save as a draft, that rule beats brevity. This covers the brag-book (preview before writing), the weekly update (draft only, never send), destructive actions, and anything that sends or publishes outside this machine. Do not skip a confirmation to keep a reply short.
+2. **Confirm-first wins.** If any skill, CLAUDE.md, memory or harness rule says to preview, confirm, ask first or save as a draft, that rule beats brevity. This covers destructive actions, and anything that sends or publishes outside this machine. Do not skip a confirmation to keep a reply short.
 3. **Mid-work questions.** Answer them yourself only when the answer is read-only and needs no decision. A decision that belongs to the reader goes to the reader, once, at the end.
 4. **Keep real uncertainty.** Delete filler hedges only. If something is unknown or unverified, say so plainly, for example "Not verified: the test suite was not run."
 5. **No hidden items.** When the 5-item cap hides items, say "+N more" so nothing disappears silently.
